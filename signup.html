@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sign Up - Department of Computer Science and ICT, UAES">
+    <title>Create Account | CS & ICT - UAES</title>
+    <link rel="stylesheet" href="signup.css">
+</head>
+
+<body>
+
+    <div class="auth-container">
+        <div class="auth-hero">
+            <img src="OIP (1).webp" alt="University Campus" class="auth-bg-image">
+            <div class="auth-overlay"></div>
+            <div class="auth-brand">
+                <h1>UAES</h1>
+                <p>Department of Computer Science & ICT</p>
+            </div>
+        </div>
+
+        <div class="auth-form-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <h2>Create Your Account</h2>
+                    <p>Join the Department of Computer Science and ICT at UAES</p>
+                </div>
+
+                <form class="auth-form" id="signupForm">
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label for="firstName">First Name</label>
+                            <input type="text" id="firstName" name="firstName" placeholder="Enter your first name" required>
+                        </div>
+                        <div class="form-group half">
+                            <label for="lastName">Last Name</label>
+                            <input type="text" id="lastName" name="lastName" placeholder="Enter your last name" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label for="matricNumber">Matric Number / Application ID</label>
+                            <input type="text" id="matricNumber" name="matricNumber" placeholder="e.g., 2024/CSC/001" required>
+                        </div>
+                        <div class="form-group half">
+                            <label for="programme">Programme</label>
+                            <select id="programme" name="programme" required>
+                                <option value="">Select Programme</option>
+                                <option value="computer-science">B.Sc. Computer Science</option>
+                                <option value="ict">B.Sc. Information & Communication Technology</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="student@uaes.edu.ng" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="0803 456 7890" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" name="password" placeholder="Create a strong password" required>
+                        </div>
+                        <div class="form-group half">
+                            <label for="confirmPassword">Confirm Password</label>
+                            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm your password" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="terms" required> I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+                        </label>
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="newsletter"> Subscribe to department newsletter and updates
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn-auth-primary">Create Account</button>
+                </form>
+
+                <div class="auth-footer">
+                    <p>Already have an account? <a href="signin.html">Sign in here</a></p>
+                    <div class="auth-divider">
+                        <span>Registration information</span>
+                    </div>
+                    <div class="info-note">
+                        <p>New students: Your account will be verified by the department before activation. Please use your official matric number if you're a registered student.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="auth-info">
+                <div class="info-card">
+                    <h3>Why Create an Account?</h3>
+                    <ul>
+                        <li>Access course materials and lecture notes</li>
+                        <li>Check semester results online</li>
+                        <li>Register for courses each semester</li>
+                        <li>Submit assignments and projects</li>
+                        <li>Receive department announcements</li>
+                        <li>Connect with faculty and peers</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h3>Important Information</h3>
+                    <p><strong>For New Students:</strong></p>
+                    <p>Your account will be created after your admission is confirmed. Use your application ID for initial registration.</p>
+                    <p><strong>For Returning Students:</strong></p>
+                    <p>Use your matric number to sign in. Contact the ICT unit if you've forgotten your credentials.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if(password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+
+            if(password.length < 6) {
+                alert('Password must be at least 6 characters long');
+                return;
+            }
+
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('email').value;
+            const matricNumber = document.getElementById('matricNumber').value;
+            const programme = document.getElementById('programme').value;
+
+            if(firstName && lastName && email && matricNumber && programme) {
+                alert('Account created successfully! Please check your email for verification.');
+                window.location.href = 'signin.html';
+            } else {
+                alert('Please fill in all required fields');
+            }
+        });
+
+        const passwordField = document.getElementById('password');
+        const confirmField = document.getElementById('confirmPassword');
+
+        function checkPasswordMatch() {
+            if(passwordField.value !== confirmField.value) {
+                confirmField.style.borderColor = '#dc3545';
+            } else {
+                confirmField.style.borderColor = '#28a745';
+            }
+        }
+
+        passwordField.addEventListener('keyup', checkPasswordMatch);
+        confirmField.addEventListener('keyup', checkPasswordMatch);
+    </script>
+
+</body>
+
+</html>

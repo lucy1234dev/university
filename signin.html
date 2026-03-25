@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sign In - Department of Computer Science and ICT, UAES">
+    <title>Sign In | CS & ICT - UAES</title>
+    <link rel="stylesheet" href="signin.css">
+</head>
+
+<body>
+
+    <div class="auth-container">
+        <div class="auth-hero">
+            <img src="OIP (1).webp" alt="University Campus" class="auth-bg-image">
+            <div class="auth-overlay"></div>
+            <div class="auth-brand">
+                <h1>UAES</h1>
+                <p>Department of Computer Science & ICT</p>
+            </div>
+        </div>
+
+        <div class="auth-form-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <h2>Welcome Back</h2>
+                    <p>Sign in to access your student portal, check results, and manage your academic journey</p>
+                </div>
+
+                <form class="auth-form" id="signinForm">
+                    <div class="form-group">
+                        <label for="email">Email Address or Matric Number</label>
+                        <input type="text" id="email" name="email" placeholder="e.g., 2024/csc/001 or student@uaes.edu.ng" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                        <div class="password-hint">
+                            <a href="#">Forgot Password?</a>
+                        </div>
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="remember"> Remember me
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn-auth-primary">Sign In</button>
+                </form>
+
+                <div class="auth-footer">
+                    <p>Don't have an account? <a href="signup.html">Create an account</a></p>
+                    <div class="auth-divider">
+                        <span>Or sign in with</span>
+                    </div>
+                    <div class="social-auth">
+                        <a href="#" class="social-btn">Student Portal</a>
+                        <a href="#" class="social-btn">Staff Login</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="auth-info">
+                <div class="info-card">
+                    <h3>Need Help?</h3>
+                    <p>If you're having trouble signing in, contact the ICT support desk:</p>
+                    <p><strong>Email:</strong> ict-support@uaes.edu.ng</p>
+                    <p><strong>Phone:</strong> +234 (0) 803 456 7890</p>
+                    <p><strong>Office:</strong> ICT Building, Room 205</p>
+                </div>
+                <div class="info-card">
+                    <h3>New Student?</h3>
+                    <p>Your account will be created after admission. Use your matric number as username and follow the registration process.</p>
+                    <a href="signup.html" class="btn-secondary-small">Register Now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('signinForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            if(email && password) {
+                alert('Sign in successful! Redirecting to dashboard...');
+
+            } else {
+                alert('Please fill in all fields');
+            }
+        });
+    </script>
+
+</body>
+
+</html>
